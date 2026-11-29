@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بوابة التحميل</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #0d0d0f;
+            color: #ffffff;
+            padding: 30px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        h1 {
+            margin-bottom: 30px;
+            font-size: 1.8rem;
+            color: #e4e4e7;
+        }
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            width: 100%;
+            max-width: 1000px;
+        }
+        .card {
+            background-color: #16161a;
+            border: 1px solid #27272a;
+            border-radius: 14px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 280px;
+            position: relative;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+        .card:hover {
+            transform: translateY(-4px);
+            border-color: #3f3f46;
+        }
+        /* الشارة في الأعلى على اليسار */
+        .badge {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background-color: rgba(0, 0, 0, 0.75);
+            backdrop-filter: blur(4px);
+            color: #4ade80;
+            padding: 4px 10px;
+            border-radius: 8px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            border: 1px solid rgba(74, 222, 128, 0.3);
+            z-index: 2;
+        }
+        .card-img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            background-color: #1f1f23;
+        }
+        .card-body {
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .card-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+        .btn-download {
+            background-color: #22c55e;
+            color: #052e16;
+            border: none;
+            padding: 10px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            text-align: center;
+        }
+        .btn-download:hover {
+            background-color: #16a34a;
+        }
+        /* الخانات الفارغة */
+        .card.empty {
+            border-style: dashed;
+            border-color: #27272a;
+            justify-content: center;
+            align-items: center;
+            color: #52525b;
+            font-size: 1rem;
+        }
+        /* نافذة التأكيد */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background-color: rgba(0, 0, 0, 0.8);
+            justify-content: center;
+            align-items: center;
+            z-index: 10;
+            padding: 20px;
+        }
+        .modal-box {
+            background-color: #18181b;
+            border: 1px solid #3f3f46;
+            border-radius: 14px;
+            padding: 24px;
+            max-width: 380px;
+            width: 100%;
+            text-align: center;
+        }
+        .modal-box h3 {
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+        .modal-box p {
+            color: #a1a1aa;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+        }
+        .modal-actions {
+            display: flex;
+            gap: 10px;
+        }
+        .modal-actions button {
+            flex: 1;
+            padding: 10px;
+            border-radius: 8px;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .btn-confirm {
+            background-color: #22c55e;
+            color: #052e16;
+        }
+        .btn-cancel {
+            background-color: #27272a;
+            color: #e4e4e7;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>مركز التحميلات</h1>
+
+    <div class="grid-container">
+        <!-- الخانة الأولى -->
+        <div class="card">
+            <span class="badge">المشروع الأول • v1.0</span>
+            <!-- استبدل رابط الصورة أدناه بصورتك -->
+            <img src="https://via.placeholder.com/400x200/1e293b/4ade80?text=Project+Image" alt="صورة المشروع" class="card-img">
+            <div class="card-body">
+                <div class="card-title">اسم الملف أو المشروع</div>
+                <button class="btn-download" onclick="openConfirmModal()">تنزيل الملف</button>
+            </div>
+        </div>
+
+        <!-- 5 خانات فارغة -->
+        <div class="card empty">قريباً...</div>
+        <div class="card empty">قريباً...</div>
+        <div class="card empty">قريباً...</div>
+        <div class="card empty">قريباً...</div>
+        <div class="card empty">قريباً...</div>
+    </div>
+
+    <!-- نافذة تأكيد التحميل -->
+    <div class="modal-overlay" id="confirmModal">
+        <div class="modal-box">
+            <h3>تأكيد التنزيل</h3>
+            <p>هل أنت متأكد أنك تريد تنزيل هذا الملف إلى جهازك الآن؟</p>
+            <div class="modal-actions">
+                <button class="btn-confirm" onclick="startDownload()">نعم، تنزيل</button>
+                <button class="btn-cancel" onclick="closeConfirmModal()">إلغاء</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const DOWNLOAD_URL = "https://drive.google.com/uc?export=download&id=12ehPOP9u8Wz_UJuPgdrFQ-upLnF8mpD7";
+
+        function openConfirmModal() {
+            document.getElementById('confirmModal').style.display = 'flex';
+        }
+
+        function closeConfirmModal() {
+            document.getElementById('confirmModal').style.display = 'none';
+        }
+
+        function startDownload() {
+            closeConfirmModal();
+            window.location.href = DOWNLOAD_URL;
+        }
+    </script>
+
+</body>
+</html>
