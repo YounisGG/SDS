@@ -1,386 +1,256 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>بوابة التحميلات</title>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --bg-main: #09090b;
-            --bg-card: #121215;
-            --bg-card-hover: #18181c;
-            --border-color: #27272a;
-            --accent: #22c55e;
-            --accent-hover: #16a34a;
-            --text-main: #fafafa;
-            --text-muted: #a1a1aa;
-        }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>دليل ألعاب Steam</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --card: #151d32;
+      --text: #f4f6ff;
+      --muted: #aab4cc;
+      --accent: #72e0c1;
+      --line: #26314b;
+    }
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Cairo', sans-serif;
-        }
+    * { box-sizing: border-box; }
 
-        body {
-            background-color: var(--bg-main);
-            background-image: radial-gradient(circle at top center, rgba(34, 197, 94, 0.08), transparent 40%);
-            color: var(--text-main);
-            min-height: 100vh;
-            padding: 40px 20px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(ellipse at top, #1a2c45 0, transparent 55%),
+        var(--bg);
+      color: var(--text);
+      font-family: Tahoma, Arial, sans-serif;
+      line-height: 1.8;
+    }
 
-        .header {
-            text-align: center;
-            margin-bottom: 40px;
-        }
+    header {
+      text-align: center;
+      padding: 56px 20px 36px;
+    }
 
-        .header h1 {
-            font-size: 2rem;
-            font-weight: 900;
-            letter-spacing: -0.5px;
-            margin-bottom: 8px;
-        }
+    header h1 {
+      margin: 0;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+    }
 
-        .header p {
-            color: var(--text-muted);
-            font-size: 0.95rem;
-        }
+    header p {
+      color: var(--muted);
+      margin: 10px auto 24px;
+      max-width: 620px;
+    }
 
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-            gap: 24px;
-            width: 100%;
-            max-width: 1050px;
-        }
+    .search {
+      width: min(100%, 460px);
+      padding: 13px 16px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #10182a;
+      color: var(--text);
+      font-size: 1rem;
+      outline: none;
+    }
 
-        .card {
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: 18px;
-            overflow: hidden;
-            position: relative;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            min-height: 320px;
-            transition: all 0.25s ease;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
-        }
+    .search:focus { border-color: var(--accent); }
 
-        .card:not(.empty):hover {
-            transform: translateY(-6px);
-            border-color: rgba(34, 197, 94, 0.5);
-            background: var(--bg-card-hover);
-            box-shadow: 0 15px 35px rgba(34, 197, 94, 0.12);
-        }
+    main {
+      width: min(1100px, 92%);
+      margin: 0 auto 56px;
+    }
 
-        /* الشارة في الأعلى على اليسار */
-        .top-badge {
-            position: absolute;
-            top: 14px;
-            left: 14px;
-            background: rgba(9, 9, 11, 0.85);
-            backdrop-filter: blur(8px);
-            border: 1px solid rgba(34, 197, 94, 0.4);
-            color: #4ade80;
-            padding: 5px 12px;
-            border-radius: 10px;
-            font-size: 0.78rem;
-            font-weight: 700;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            z-index: 2;
-            direction: ltr;
-        }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 18px;
+    }
 
-        .top-badge span.dot {
-            width: 7px;
-            height: 7px;
-            background-color: #22c55e;
-            border-radius: 50%;
-            box-shadow: 0 0 8px #22c55e;
-        }
+    .card {
+      background: linear-gradient(145deg, #19243b, var(--card));
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 20px;
+      transition: transform .2s, border-color .2s;
+    }
 
-        .card-image-wrap {
-            width: 100%;
-            height: 185px;
-            position: relative;
-            overflow: hidden;
-            background: #1c1c21;
-        }
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+    }
 
-        .card-image-wrap img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 0.4s ease;
-        }
+    .number {
+      color: var(--accent);
+      font-size: .9rem;
+      font-weight: bold;
+    }
 
-        .card:not(.empty):hover .card-image-wrap img {
-            transform: scale(1.05);
-        }
+    .card h2 {
+      margin: 5px 0;
+      font-size: 1.3rem;
+    }
 
-        .card-image-wrap::after {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(to top, var(--bg-card) 5%, transparent 60%);
-        }
+    .genre {
+      display: inline-block;
+      color: var(--accent);
+      background: #193b3a;
+      border-radius: 999px;
+      padding: 2px 10px;
+      font-size: .82rem;
+      margin: 5px 0 10px;
+    }
 
-        .card-content {
-            padding: 18px 20px 20px;
-            display: flex;
-            flex-direction: column;
-            gap: 14px;
-        }
+    .card p {
+      color: var(--muted);
+      margin: 5px 0 16px;
+    }
 
-        .card-meta {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
+    .button {
+      display: inline-block;
+      text-decoration: none;
+      color: #07120f;
+      background: var(--accent);
+      padding: 8px 14px;
+      border-radius: 9px;
+      font-weight: bold;
+    }
 
-        .card-title {
-            font-size: 1.2rem;
-            font-weight: 700;
-        }
+    .empty {
+      display: none;
+      color: var(--muted);
+      text-align: center;
+      padding: 30px;
+    }
 
-        .file-size {
-            font-size: 0.8rem;
-            color: var(--text-muted);
-            background: #1f1f24;
-            padding: 3px 8px;
-            border-radius: 6px;
-        }
-
-        .download-btn {
-            width: 100%;
-            background: linear-gradient(135deg, #22c55e, #16a34a);
-            color: #052e16;
-            border: none;
-            padding: 12px;
-            border-radius: 12px;
-            font-size: 1rem;
-            font-weight: 800;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            transition: opacity 0.2s, transform 0.15s;
-        }
-
-        .download-btn:hover {
-            opacity: 0.92;
-        }
-
-        .download-btn:active {
-            transform: scale(0.98);
-        }
-
-        /* الخانات الفارغة */
-        .card.empty {
-            border: 1.5px dashed #27272a;
-            background: rgba(18, 18, 21, 0.4);
-            justify-content: center;
-            align-items: center;
-            gap: 10px;
-            color: #52525b;
-            box-shadow: none;
-        }
-
-        .empty-icon {
-            width: 44px;
-            height: 44px;
-            border-radius: 12px;
-            background: #18181b;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #52525b;
-            font-size: 1.4rem;
-        }
-
-        /* نافذة التأكيد */
-        .modal-backdrop {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: rgba(0, 0, 0, 0.82);
-            backdrop-filter: blur(6px);
-            z-index: 50;
-            justify-content: center;
-            align-items: center;
-            padding: 20px;
-        }
-
-        .modal-card {
-            background: #141417;
-            border: 1px solid #2e2e34;
-            border-radius: 20px;
-            padding: 26px;
-            max-width: 400px;
-            width: 100%;
-            text-align: center;
-            animation: popIn 0.2s ease;
-        }
-
-        @keyframes popIn {
-            from { transform: scale(0.92); opacity: 0; }
-            to { transform: scale(1); opacity: 1; }
-        }
-
-        .modal-icon {
-            width: 54px;
-            height: 54px;
-            background: rgba(34, 197, 94, 0.12);
-            color: #22c55e;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 14px;
-            font-size: 1.5rem;
-        }
-
-        .modal-card h3 {
-            font-size: 1.25rem;
-            margin-bottom: 8px;
-        }
-
-        .modal-card p {
-            color: var(--text-muted);
-            font-size: 0.9rem;
-            line-height: 1.6;
-            margin-bottom: 22px;
-        }
-
-        .modal-btns {
-            display: flex;
-            gap: 10px;
-        }
-
-        .modal-btns button {
-            flex: 1;
-            padding: 11px;
-            border-radius: 10px;
-            border: none;
-            font-weight: 700;
-            font-size: 0.95rem;
-            cursor: pointer;
-        }
-
-        .btn-yes {
-            background: #22c55e;
-            color: #052e16;
-        }
-
-        .btn-no {
-            background: #27272a;
-            color: #e4e4e7;
-        }
-    </style>
+    footer {
+      text-align: center;
+      color: var(--muted);
+      border-top: 1px solid var(--line);
+      padding: 20px;
+      font-size: .9rem;
+    }
+  </style>
 </head>
 <body>
+  <header>
+    <h1>🎮 دليل ألعاب Steam</h1>
+    <p>تعرّف بسرعة على ألعاب متنوعة: تصويب، مغامرات، تقمص أدوار وبقاء.</p>
+    <input
+      class="search"
+      id="search"
+      type="search"
+      placeholder="ابحث عن لعبة أو نوع..."
+      aria-label="ابحث عن لعبة"
+    >
+  </header>
 
-    <div class="header">
-        <h1>مركز التحميلات</h1>
-        <p>اختر الملف المطلوب للبدء بالتنزيل المباشر</p>
-    </div>
+  <main>
+    <section class="grid" id="games">
 
-    <div class="grid">
-        <!-- الخانة الأولى -->
-        <div class="card">
-            <div class="top-badge">
-                <span class="dot"></span>
-                <span>Project • v1.21</span>
-            </div>
-            <div class="card-image-wrap">
-                <!-- ضع رابط صورتك هنا -->
-                <img src="https://images.unsplash.com/photo-1607853202273-797f1c22a38e?auto=format&fit=crop&w=800&q=80" alt="صورة المشروع">
-            </div>
-            <div class="card-content">
-                <div class="card-meta">
-                    <div class="card-title">اسم المشروع أو الملف</div>
-                    <span class="file-size">APK</span>
-                </div>
-                <button class="download-btn" onclick="askConfirm()">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-                        <polyline points="7 10 12 15 17 10"/>
-                        <line x1="12" y1="15" x2="12" y2="3"/>
-                    </svg>
-                    تنزيل الآن
-                </button>
-            </div>
-        </div>
+      <article class="card">
+        <span class="number">01</span>
+        <h2>Counter-Strike 2</h2>
+        <span class="genre">تصويب جماعي</span>
+        <p>لعبة تنافسية سريعة، يتواجه فيها فريقان في جولات تعتمد على التصويب والتعاون والتخطيط.</p>
+        <a class="button" href="https://store.steampowered.com/app/730/CounterStrike_2/" target="_blank" rel="noopener">صفحة Steam</a>
+      </article>
 
-        <!-- 5 خانات فارغة -->
-        <div class="card empty">
-            <div class="empty-icon">+</div>
-            <span>قريباً...</span>
-        </div>
-        <div class="card empty">
-            <div class="empty-icon">+</div>
-            <span>قريباً...</span>
-        </div>
-        <div class="card empty">
-            <div class="empty-icon">+</div>
-            <span>قريباً...</span>
-        </div>
-        <div class="card empty">
-            <div class="empty-icon">+</div>
-            <span>قريباً...</span>
-        </div>
-        <div class="card empty">
-            <div class="empty-icon">+</div>
-            <span>قريباً...</span>
-        </div>
-    </div>
+      <article class="card">
+        <span class="number">02</span>
+        <h2>Dota 2</h2>
+        <span class="genre">استراتيجية جماعية</span>
+        <p>يتعاون فريق من اللاعبين، ولكل لاعب بطل بقدرات مختلفة، بهدف التقدم في الخريطة وتدمير قاعدة الفريق الآخر.</p>
+        <a class="button" href="https://store.steampowered.com/app/570/Dota_2/" target="_blank" rel="noopener">صفحة Steam</a>
+      </article>
 
-    <!-- نافذة التأكيد -->
-    <div class="modal-backdrop" id="confirmBox">
-        <div class="modal-card">
-            <div class="modal-icon">↓</div>
-            <h3>تأكيد بدء التنزيل</h3>
-            <p>سيبدأ المتصفح بتنزيل الملف مباشرة إلى جهازك. هل تريد المتابعة؟</p>
-            <div class="modal-btns">
-                <button class="btn-yes" onclick="triggerDownload()">نعم، ابدأ التنزيل</button>
-                <button class="btn-no" onclick="closeConfirm()">إلغاء</button>
-            </div>
-        </div>
-    </div>
+      <article class="card">
+        <span class="number">03</span>
+        <h2>PUBG: BATTLEGROUNDS</h2>
+        <span class="genre">باتل رويال</span>
+        <p>تهبط في ساحة واسعة، تجمع المعدات وتحاول البقاء مع فريقك حتى نهاية المواجهة.</p>
+        <a class="button" href="https://store.steampowered.com/app/578080/PUBG_BATTLEGROUNDS/" target="_blank" rel="noopener">صفحة Steam</a>
+      </article>
 
-    <script>
-        // ضع هنا رابط تنزيل مباشر (مثل GitHub Releases أو Dropbox مع dl=1)
-        const DIRECT_FILE_URL = "ضع_رابط_التنزيل_المباشر_هنا";
+      <article class="card">
+        <span class="number">04</span>
+        <h2>Rust</h2>
+        <span class="genre">بقاء وصناعة</span>
+        <p>تبدأ بموارد قليلة في عالم مفتوح، وتجمع المواد وتصنع الأدوات والمأوى وتحاول الصمود أمام المخاطر واللاعبين الآخرين.</p>
+        <a class="button" href="https://store.steampowered.com/app/252490/Rust/" target="_blank" rel="noopener">صفحة Steam</a>
+      </article>
 
-        function askConfirm() {
-            document.getElementById('confirmBox').style.display = 'flex';
-        }
+      <article class="card">
+        <span class="number">05</span>
+        <h2>Cyberpunk 2077</h2>
+        <span class="genre">عالم مفتوح وقصة</span>
+        <p>تدور في مدينة مستقبلية ضخمة؛ تلعب بشخصية V، مرتزق يحاول إيجاد طريقه وسط صراعات الشركات والتقنيات المتقدمة.</p>
+        <a class="button" href="https://store.steampowered.com/app/1091500/Cyberpunk_2077/" target="_blank" rel="noopener">صفحة Steam</a>
+      </article>
 
-        function closeConfirm() {
-            document.getElementById('confirmBox').style.display = 'none';
-        }
+      <article class="card">
+        <span class="number">06</span>
+        <h2>Red Dead Redemption 2</h2>
+        <span class="genre">مغامرات وقصة</span>
+        <p>تعيش حكاية آرثر مورغان وعصابته في الغرب الأمريكي، بينما يتغير العالم من حولهم ويواجهون تبعات خياراتهم.</p>
+        <a class="button" href="https://store.steampowered.com/app/1174180/Red_Dead_Redemption_2/" target="_blank" rel="noopener">صفحة Steam</a>
+      </article>
 
-        function triggerDownload() {
-            closeConfirm();
-            const link = document.createElement('a');
-            link.href = DIRECT_FILE_URL;
-            link.setAttribute('download', '');
-            document.body.appendChild(link);
-            link.click();
-            document.body.removeChild(link);
-        }
-    </script>
+      <article class="card">
+        <span class="number">07</span>
+        <h2>Grand Theft Auto V</h2>
+        <span class="genre">عالم مفتوح</span>
+        <p>تتنقل في مدينة لوس سانتوس وتتابع قصص ثلاثة أبطال، مع مهمات وأنشطة كثيرة في عالم مليء بالحركة.</p>
+        <a class="button" href="https://store.steampowered.com/app/3240220/Grand_Theft_Auto_V_Enhanced/" target="_blank" rel="noopener">صفحة Steam</a>
+      </article>
 
+      <article class="card">
+        <span class="number">08</span>
+        <h2>Apex Legends</h2>
+        <span class="genre">تصويب وباتل رويال</span>
+        <p>لعبة فرق سريعة؛ لكل شخصية قدرات خاصة، ويحتاج الفريق إلى تنسيق الحركة واختيار الوقت المناسب للمواجهة.</p>
+        <a class="button" href="https://store.steampowered.com/app/1172470/Apex_Legends/" target="_blank" rel="noopener">صفحة Steam</a>
+      </article>
+
+      <article class="card">
+        <span class="number">09</span>
+        <h2>Baldur’s Gate 3</h2>
+        <span class="genre">تقمص أدوار ومغامرة</span>
+        <p>مغامرة خيالية تعتمد على الاستكشاف والحوارات والاختيارات، وتؤثر قراراتك في أحداث القصة وعلاقاتك بالشخصيات.</p>
+        <a class="button" href="https://store.steampowered.com/app/1086940/Baldurs_Gate_3/" target="_blank" rel="noopener">صفحة Steam</a>
+      </article>
+
+      <article class="card">
+        <span class="number">10</span>
+        <h2>Hollow Knight</h2>
+        <span class="genre">منصات واستكشاف</span>
+        <p>تستكشف مملكة تحت الأرض برسوم مرسومة يدويًا، وتواجه أعداءً وزعماء وتكتشف أسرار المكان تدريجيًا.</p>
+        <a class="button" href="https://store.steampowered.com/app/367520/Hollow_Knight/" target="_blank" rel="noopener">صفحة Steam</a>
+      </article>
+
+    </section>
+
+    <p class="empty" id="empty">ما لقينا لعبة بهذا الاسم.</p>
+  </main>
+
+  <footer>معلومات مختصرة لعشاق الألعاب 🎮</footer>
+
+  <script>
+    const search = document.getElementById("search");
+    const cards = [...document.querySelectorAll(".card")];
+    const empty = document.getElementById("empty");
+
+    search.addEventListener("input", () => {
+      const query = search.value.trim().toLowerCase();
+      let shown = 0;
+
+      cards.forEach(card => {
+        const matches = card.textContent.toLowerCase().includes(query);
+        card.style.display = matches ? "" : "none";
+        if (matches) shown++;
+      });
+
+      empty.style.display = shown ? "none" : "block";
+    });
+  </script>
 </body>
 </html>
